@@ -1,0 +1,135 @@
+# ===== DaGa - cấu hình =====
+# Mọi con số đều chỉnh được. Dùng /dg reload để nạp lại (không đổi được sới đang chạy).
+
+prefix: "&6[ĐáGà] &f"
+
+# Giống gà. Giá dùng để tính tiền thưởng (không tự bán trong chợ, bạn tự đặt giá trong chợ).
+breeds:
+  trang:
+    name: "Gà Trắng"
+    price: 500000
+    egg-material: EGG
+    model: ga_trang
+    weight: [2.2, 3.0]
+    stats: { luc: [10, 16], toc: [10, 16], gan: [10, 16], ben: [10, 16] }
+  tia:
+    name: "Gà Tía"
+    price: 1500000
+    egg-material: BROWN_EGG
+    model: ga_tia
+    weight: [2.6, 3.4]
+    stats: { luc: [14, 20], toc: [14, 20], gan: [14, 20], ben: [14, 20] }
+  do:
+    name: "Gà Đỏ"
+    price: 3000000
+    egg-material: BLUE_EGG
+    model: ga_do
+    weight: [3.0, 3.8]
+    stats: { luc: [18, 24], toc: [18, 24], gan: [18, 24], ben: [18, 24] }
+
+# Cân nặng. class-limits: ranh giới giữa Nhẹ | Trung | Nặng
+weight:
+  min: 1.5
+  max: 5.5
+  class-limits: [2.5, 3.3]
+
+# Trận đấu
+match:
+  betting-seconds: 75
+  lock-seconds: 5
+  round-seconds: 45
+  rest-seconds: 10
+  max-rounds: 4
+  result-seconds: 8
+  last-round-damage-bonus: 0.15   # hiệp cuối sát thương tăng 15%
+  max-weight-diff: 0.2            # lệch cân tối đa khi ghép (kg), cùng hạng cân
+  max-power-diff: 0.15            # lệch tổng chỉ số tối đa khi ghép (15%)
+  queue-timeout-minutes: 10       # chờ đối thủ quá thời gian này thì trả gà về
+  queue-max: 8
+  simulations: 400                # số lần giả lập để đặt kèo
+  broadcast-open: true            # báo cả server khi mở cược
+  broadcast-result: true
+
+# Cược của người xem
+bet:
+  min: 1000
+  max: 5000000                    # tối đa mỗi người mỗi trận
+  rake: 0.07                      # nhà thu xâu 7% trên phần lời
+  chips: [1000, 5000, 10000, 50000, 100000, 500000, 1000000]
+
+# Tiền thưởng cho chủ gà thắng (tiền in ra, nên có trần mỗi ngày)
+rewards:
+  pvp-win-share: 0.50             # 50% giá gà RẺ HƠN trong hai con
+  pve-win-share: 0.35             # 35% giá gà của bạn
+  level-bonus-max: 0.20           # gà luyện cao thưởng thêm tối đa +20%
+  owner-bet-share: 0.02           # chủ gà thắng nhận thêm 2% tổng cược của người xem
+  pvp-daily-cap: 10               # số lần nhận thưởng pvp mỗi người mỗi ngày thật
+  pve-daily-cap: 5                # số lần nhận thưởng pve mỗi người mỗi ngày thật
+  handshake-max-streak: 2         # ghép cùng một đối thủ quá số lần liên tiếp này thì không có thưởng
+
+# Hồi sức. Tính bằng tick của plugin (24000 tick = 1 ngày Minecraft = 20 phút thật),
+# không bị ảnh hưởng khi server bỏ qua đêm. VẪN đếm khi chủ gà offline (khi server đang chạy).
+# Đổi nhanh bằng lệnh: /dg hoisuc <min> [max]
+rest:
+  min-days: 1
+  max-days: 2
+  pve-lose-multiplier: 2
+  draw-ticks: 6000
+
+# Gà thua
+pvp-loser-becomes-meat: true
+pve-loser-becomes-meat: false
+
+# Sới đá với gà ảo
+pve:
+  strength-factor: 1.0            # 1.0 = ngang gà của người chơi (kỳ vọng thắng khoảng 50%)
+
+# Gà ảo
+virtual:
+  interval-minutes: 30
+  first-delay-seconds: 30
+  pvp-arena-idle-virtual: true    # sới pvp vắng người thì cứ 30 phút mở một trận gà ảo
+  names: ["Xám Chì", "Tía Sét", "Hắc Phong", "Bạch Vân", "Hỏa Long", "Thanh Phong", "Kim Cương", "Ô Long", "Tử Điện", "Nam Quyền", "Hồng Hạc", "Thiết Mã", "Lôi Công", "Cẩm Tú", "Bạch Hổ", "Thanh Long", "Hùng Vương", "Nghĩa Hiệp"]
+
+# Chăm sóc (độ no, sức khoẻ, bệnh chỉ chạy khi chủ gà online)
+care:
+  hunger-per-minute: 0.8
+  hungry-below: 30
+  health-regen-per-minute: 2.0
+  sick-chance-per-minute: 0.2     # khi gà đói lả (no < 20)
+  # Thức ăn: VẬT_PHẨM:độ_no:cân_tăng
+  foods: ["WHEAT_SEEDS:10:0.01", "BEETROOT_SEEDS:10:0.01", "MELON_SEEDS:10:0.01", "PUMPKIN_SEEDS:10:0.01", "WHEAT:25:0.04"]
+  train-cost: 20000
+  train-cooldown-seconds: 300
+  train-weight-loss: 0.03
+  stat-cap: 60
+  heal-cost: 50000
+  pet-cooldown-seconds: 60
+  # Điều kiện đăng ký đá
+  min-hunger-to-fight: 30
+  min-health-to-fight: 50
+
+# Model gà (cần plugin BetterModel; file .bbmodel đặt trong plugins/BetterModel/models/)
+model:
+  enabled: true
+
+# Que đánh dấu trại gà (/dg wand)
+wand:
+  min-size: 5     # cạnh nhỏ nhất (block)
+  max-size: 40    # cạnh lớn nhất (block)
+
+# Hiển thị (chỉnh xong gõ /dg reload; bảng tỉ số cập nhật ở trận kế tiếp)
+display:
+  chicken-scale: 1.3    # kích thước gà khi vào sới (1.0 = bình thường)
+  tag-scale: 1.0        # cỡ chữ tên và thanh máu trên đầu gà (nhỏ lại nếu thấy bự)
+  holo-scale: 1.0       # cỡ chữ bảng tỉ số
+  holo-height: 1.2      # nâng thêm bảng tỉ số lên cao (block) so với chỗ đặt bằng setholo
+  zone-seconds: 30      # ranh giới sới (/dg arena show) tự ẩn sau bao nhiêu giây
+
+# NPC quay gacha (cần plugin VaultCrates và crate GachaTrung)
+# Bấm chuột phải NPC: trừ tiền, đưa 1 chìa ảo rồi VaultCrates mở crate.
+gacha:
+  crate: GachaTrung
+  price: 1500000          # giá một lượt quay (tiền Vault)
+  cooldown-seconds: 12    # chờ giữa hai lượt (đủ cho hoạt ảnh quay, tránh bấm liên tục)
+  npc-name: "&6&lQuay Trứng Gà Chiến"

@@ -1,0 +1,168 @@
+# Chép vào: plugins/VaultCrates/crates/GachaTrung.yml
+# Rồi: /vc reload  ->  /vc errors  ->  /vc getcrate GachaTrung
+# Chance là trọng số tương đối; các số dưới đây cộng lại đúng 100 nên đọc luôn là phần trăm.
+# Giá chìa đề xuất: 1.500.000đ. Nếu đổi giá chìa, sửa lại các số trong lệnh "eco give".
+# Nếu tên người chơi không được thay trong lệnh, đổi {player_name} thành {player}.
+
+Animation: Round
+Material: ENDER_CHEST
+Size: 1
+PreviewEnabled: true
+ShowChanceInPreview: true
+ShiftInstantlyOpen: false
+
+HologramLines:
+  - "&6&lQUAY TRỨNG GÀ CHIẾN"
+  - "&7Chuột phải để quay"
+
+KeyCrate:
+  Require: true
+  KeysRequired: 1
+  Material: TRIPWIRE_HOOK
+  Name: "&6&lChìa Quay Trứng"
+  MatchNBT: true
+
+FinalMessage: []
+
+Prizes:
+  # ---------------- Trứng gà (22 + 13 + 4.5 + 1.5 = 41%) ----------------
+  trung_trang:
+    Name: "&f&lTrứng Gà Trắng"
+    Rarity: common
+    Chance: 22.0
+    Material: EGG
+    Amount: 1
+    GiveItem: false
+    Type: "Trứng gà"
+    Commands:
+      - "dg give {player_name} trang"
+    MessagesToPlayer:
+      - "&aBạn nhận được &fTrứng Gà Trắng&a!"
+
+  trung_tia:
+    Name: "&5&lTrứng Gà Tía"
+    Rarity: rare
+    Chance: 13.0
+    Material: BROWN_EGG
+    Amount: 1
+    GiveItem: false
+    Type: "Trứng gà"
+    Commands:
+      - "dg give {player_name} tia"
+    MessagesToPlayer:
+      - "&aBạn nhận được &5Trứng Gà Tía&a!"
+
+  trung_do:
+    Name: "&c&lTrứng Gà Đỏ"
+    Rarity: epic
+    Chance: 4.5
+    Material: BLUE_EGG
+    Amount: 1
+    Glow: true
+    GiveItem: false
+    Type: "Trứng gà"
+    Commands:
+      - "dg give {player_name} do"
+    MessagesToPlayer:
+      - "&aBạn nhận được &cTrứng Gà Đỏ&a!"
+
+  trung_chien:
+    Name: "&6&lTrứng Gà Chiến"
+    Rarity: legendary
+    Chance: 1.5
+    Material: TURTLE_EGG
+    Amount: 1
+    Glow: true
+    GiveItem: false
+    Type: "Trứng gà"
+    Commands:
+      - "dg give {player_name} chien"
+    MessagesToPlayer:
+      - "&6Quá đỉnh! Bạn nhận được &lTrứng Gà Chiến&6!"
+    BroadcastMessages:
+      - "&6{player_name} &evừa quay trúng &6&lTrứng Gà Chiến&e!"
+
+  # ---------------- Tiền (10 + 3 + 0.5 = 13.5%) ----------------
+  hoan_tien:
+    Name: "&a&lHoàn Tiền"
+    Rarity: rare
+    Chance: 10.0
+    Material: PAPER
+    Amount: 1
+    GiveItem: false
+    Type: "Tiền"
+    Commands:
+      - "eco give {player_name} 1500000"
+    MessagesToPlayer:
+      - "&aHoàn tiền lượt quay: &e+1.500.000đ"
+
+  nhan_doi:
+    Name: "&e&lX2 Tiền"
+    Rarity: epic
+    Chance: 3.0
+    Material: GOLD_BLOCK
+    Amount: 1
+    Glow: true
+    GiveItem: false
+    Type: "Tiền"
+    Commands:
+      - "eco give {player_name} 3000000"
+    MessagesToPlayer:
+      - "&eX2 tiền! Bạn nhận &a+3.000.000đ"
+
+  nhan_nam:
+    Name: "&d&lX5 Tiền"
+    Rarity: jackpot
+    Chance: 0.5
+    Material: EMERALD_BLOCK
+    Amount: 1
+    Glow: true
+    GiveItem: false
+    Type: "Tiền"
+    Commands:
+      - "eco give {player_name} 7500000"
+    MessagesToPlayer:
+      - "&d&lJACKPOT! X5 tiền: &a+7.500.000đ"
+    BroadcastMessages:
+      - "&d{player_name} &evừa trúng &d&lX5 TIỀN &etừ vòng quay gà chiến!"
+
+  # ---------------- Vật phẩm (4 + 12 + 15 = 31%) ----------------
+  kim_cuong:
+    Name: "&b&lKim Cương"
+    Rarity: rare
+    Chance: 4.0
+    Material: DIAMOND
+    Amount: 3
+    Glow: true
+    GiveItem: true
+    Type: "Vật phẩm"
+
+  vang:
+    Name: "&6&lVàng"
+    Rarity: common
+    Chance: 12.0
+    Material: GOLD_INGOT
+    Amount: 16
+    GiveItem: true
+    Type: "Vật phẩm"
+
+  dong:
+    Name: "&6Đồng"
+    Rarity: common
+    Chance: 15.0
+    Material: COPPER_INGOT
+    Amount: 32
+    GiveItem: true
+    Type: "Vật phẩm"
+
+  # ---------------- Không trúng (14.5%) ----------------
+  chuc_may_man:
+    Name: "&7Chúc may mắn lần sau"
+    Rarity: common
+    Chance: 14.5
+    Material: BARRIER
+    Amount: 1
+    GiveItem: false
+    Type: "Chúc may mắn"
+    MessagesToPlayer:
+      - "&7Chúc bạn may mắn lần sau!"

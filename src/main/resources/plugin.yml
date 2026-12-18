@@ -1,0 +1,19 @@
+name: DaGa
+version: '${project.version}'
+main: vn.daga.DaGa
+api-version: '26.1'
+description: Đá gà Thomo - nuôi gà, đá gà, cược cho người xem
+depend: [Vault]
+softdepend: [Essentials, BetterModel, VaultCrates]
+loadbefore: [VaultCrates]
+commands:
+  dg:
+    description: Lệnh đá gà
+    aliases: [daga, dagaga]
+permissions:
+  dagaga.use:
+    description: Xem, cược, nuôi gà
+    default: true
+  dagaga.admin:
+    description: Quản lý sới và gà
+    default: op

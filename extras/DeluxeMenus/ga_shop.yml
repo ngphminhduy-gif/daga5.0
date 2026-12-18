@@ -1,0 +1,67 @@
+# Đặt vào plugins/DeluxeMenus/gui_menus/ (khai báo trong DeluxeMenus/config.yml rồi /dm reload).
+# DaGa tự kiểm tra tiền, trừ tiền và đưa trứng. GIÁ LẤY TỪ plugins/DaGa/config.yml (breeds.<giống>.price),
+# dòng "Giá" trong lore chỉ để hiển thị, sửa giá thì nhớ sửa cả ở đây.
+menu_title: '&6&lCHỢ GÀ CHIẾN'
+open_command: gachien
+register_command: true
+size: 27
+
+items:
+  vien:
+    material: GRAY_STAINED_GLASS_PANE
+    display_name: ' '
+    slots:
+      - 0-10
+      - 12
+      - 14
+      - 16-21
+      - 23-26
+
+  ga_trang:
+    material: EGG
+    slot: 11
+    display_name: '&f&lTrứng gà chiến Trắng'
+    lore:
+      - '&7Giống gà nhanh nhẹn, dễ nuôi.'
+      - ''
+      - '&7Giá: &e500.000đ'
+      - ''
+      - '&aBấm chuột trái để mua'
+    left_click_commands:
+      - '[console] dg buy %player_name% trang'
+      - '[close]'
+
+  ga_tia:
+    material: BROWN_EGG
+    slot: 13
+    display_name: '&5&lTrứng gà chiến Tía'
+    lore:
+      - '&7Giống gà lực và gan khá hơn.'
+      - ''
+      - '&7Giá: &e1.500.000đ'
+      - ''
+      - '&aBấm chuột trái để mua'
+    left_click_commands:
+      - '[console] dg buy %player_name% tia'
+      - '[close]'
+
+  ga_do:
+    material: BLUE_EGG
+    slot: 15
+    display_name: '&c&lTrứng gà chiến Đỏ'
+    lore:
+      - '&7Giống gà mạnh nhất, lực cao.'
+      - ''
+      - '&7Giá: &e3.000.000đ'
+      - ''
+      - '&aBấm chuột trái để mua'
+    left_click_commands:
+      - '[console] dg buy %player_name% do'
+      - '[close]'
+
+  dong:
+    material: BARRIER
+    slot: 22
+    display_name: '&cĐóng'
+    left_click_commands:
+      - '[close]'
